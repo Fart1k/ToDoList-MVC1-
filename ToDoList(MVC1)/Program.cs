@@ -1,3 +1,6 @@
+using Microsoft.EntityFrameworkCore;
+using ToDoList_MVC1_.Models;
+
 namespace ToDoList_MVC1_
 {
     public class Program
@@ -8,6 +11,10 @@ namespace ToDoList_MVC1_
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
+            // Add EF Core DI
+            builder.Services.AddDbContext<ToDoContext>(options => options.UseSqlServer
+                (builder.Configuration.GetConnectionString("ToDoContext")));
 
             var app = builder.Build();
 
